@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lina Labs</title>
+<meta name="description" content="Lina Labs — small, finished things: a study app, a few games, a pixel ocean.">
+<meta name="theme-color" content="#F6F2E9">
+<style>
+  :root{
+    --ink:#141210;
+    --paper:#F6F2E9;
+    --accent:#C4462A;
+    --hair:rgba(20,18,16,.14);
+    --mute:rgba(20,18,16,.52);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:0 22px calc(48px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:34px 0 0}
+  .mark{font-weight:650;letter-spacing:.02em}
+  header .mono{color:var(--mute)}
+
+  .hero{padding:64px 0 40px;border-bottom:1px solid var(--hair)}
+  .hero h1{
+    margin:0;font-weight:600;letter-spacing:-.035em;
+    font-size:clamp(38px,10.5vw,68px);line-height:.98;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{margin:18px 0 0;max-width:34ch;color:var(--mute);font-size:15px;line-height:1.55}
+
+  ul.list{list-style:none;margin:0;padding:0}
+  li{ border-bottom:1px solid var(--hair) }
+  li a{
+    display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;
+    padding:20px 2px;text-decoration:none;color:inherit;
+    transition:padding .18s ease, background .18s ease;
+  }
+  @media (hover:hover){ li a:hover{ padding-left:8px; } li a:hover .name{color:var(--accent)} li a:hover .arrow{transform:translate(2px,-2px)} }
+  li a:active{background:rgba(20,18,16,.03)}
+  .num{color:var(--mute);font-variant-numeric:tabular-nums;padding-top:3px}
+  .body .name{display:block;font-weight:560;letter-spacing:-.01em;font-size:17.5px;transition:color .18s ease}
+  .body .desc{display:block;color:var(--mute);font-size:14px;margin-top:3px;line-height:1.45}
+  .arrow{color:var(--mute);font-size:15px;transition:transform .18s ease;padding-top:2px}
+
+  footer{padding:36px 0 0;display:flex;justify-content:space-between;gap:18px;color:var(--mute)}
+  footer .mono{line-height:1.9}
+  a.plain{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mark">Lina Labs</div>
+    <div class="mono">Est. 2026 · MY / KH</div>
+  </header>
+
+  <section class="hero">
+    <h1>Small things,<br>finished and <em>live</em>.</h1>
+    <p>One person, a phone, and a habit of shipping. Every link below opens something you can actually use.</p>
+  </section>
+
+  <ul class="list">
+    <li><a href="https://shalina949-cpu.github.io/Study-Mochi/">
+      <span class="num mono">01</span>
+      <span class="body"><span class="name">Mochi</span><span class="desc">An exam countdown and one-page-a-day diary. Built to keep the pages you'd otherwise lose.</span></span>
+      <span class="arrow">↗</span>
+    </a></li>
+
+    <li><a href="https://shalina949-cpu.github.io/-Mofukoro-/">
+      <span class="num mono">02</span>
+      <span class="body"><span class="name">Mofukoro</span><span class="desc">A small momentum game. Roll into things. Use the springs.</span></span>
+      <span class="arrow">↗</span>
+    </a></li>
+
+    <li><a href="https://shalina949-cpu.github.io/Aeroholo/">
+      <span class="num mono">03</span>
+      <span class="body"><span class="name">Aeroholo</span><span class="desc">An aeroplane, explained plainly. Drag to turn, tap a number, see what it means.</span></span>
+      <span class="arrow">↗</span>
+    </a></li>
+
+    <li><a href="https://shalina949-cpu.github.io/Cap-Bloom/">
+      <span class="num mono">04</span>
+      <span class="body"><span class="name">Cap &amp; Bloom</span><span class="desc">Pixel graduation cards, made in a minute, sent to someone who finished something.</span></span>
+      <span class="arrow">↗</span>
+    </a></li>
+
+    <li><a href="https://shalina949-cpu.github.io/Ocean-View-/">
+      <span class="num mono">05</span>
+      <span class="body"><span class="name">Ocean View</span><span class="desc">A pixel ocean you can leave running. Weather, seasons, things swimming past.</span></span>
+      <span class="arrow">↗</span>
+    </a></li>
+
+    <li><a href="https://shalina949-cpu.github.io/MediNest/">
+      <span class="num mono">06</span>
+      <span class="body"><span class="name">MediNest</span><span class="desc">A quiet medicine tracker for a household, so nobody has to hold it in their head.</span></span>
+      <span class="arrow">↗</span>
+    </a></li>
+
+    <li><a href="https://shalina949-cpu.github.io/Veloura/">
+      <span class="num mono">07</span>
+      <span class="body"><span class="name">Veloura</span><span class="desc">A private universe: orbit, memories, gallery, a sanctuary to sit in.</span></span>
+      <span class="arrow">↗</span>
+    </a></li>
+
+    <li><a href="https://shalina949-cpu.github.io/lina-labs-suite/">
+      <span class="num mono">08</span>
+      <span class="body"><span class="name">Small Business Suite</span><span class="desc">Business, developer and marketing dashboards in single files. For people running things alone.</span></span>
+      <span class="arrow">↗</span>
+    </a></li>
+  </ul>
+
+  <footer>
+    <div class="mono">Built in single files.<br>No framework, no build step.</div>
+    <div class="mono">Open to work</div>
+  </footer>
+
+</div>
+</body>
+</html>
