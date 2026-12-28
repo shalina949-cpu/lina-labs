@@ -1,141 +1,353 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lina Labs</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23F6F2E9%27/%3E%3Crect x=%276%27 y=%276%27 width=%2720%27 height=%2720%27 fill=%27%23141210%27/%3E%3Crect x=%2711%27 y=%2711%27 width=%2710%27 height=%2710%27 fill=%27%23C4462A%27/%3E%3C/svg%3E">
-
-<meta name="description" content="Lina Labs — small, finished things: a study app, a few games, a pixel ocean.">
-<meta name="theme-color" content="#F6F2E9">
+<title>Lina Labs · studio</title>
+<meta name="description" content="Lina Labs — small, useful apps made one file at a time.">
+<meta name="theme-color" content="#100D12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#141210;
-    --paper:#F6F2E9;
-    --accent:#C4462A;
-    --hair:rgba(20,18,16,.14);
-    --mute:rgba(20,18,16,.52);
+    --bg:#100D12;
+    --card:#191420;
+    --line:rgba(243,237,230,.11);
+    --cream:#F3EDE6;
+    --dim:#A79EAF;
+    --apricot:#FF9E7A;
+    --lilac:#8B6DB0;
+    --cw:min(66vw,250px);
+    --sh:392px;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
   body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-    font-size:16px;line-height:1.5;
+    background:var(--bg);
+    color:var(--cream);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
     -webkit-font-smoothing:antialiased;
-    padding:0 22px calc(48px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
   }
-  .wrap{max-width:760px;margin:0 auto}
-  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-
-  header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:34px 0 0}
-  .mark{font-weight:650;letter-spacing:.02em}
-  header .mono{color:var(--mute)}
-
-  .hero{padding:56px 0 38px;border-bottom:1px solid var(--hair);display:grid;gap:26px}
-  @media(min-width:600px){ .hero{grid-template-columns:1fr auto;align-items:end;gap:44px} }
-  .pixel{margin:0}
-  .pixel img{display:block;width:128px;height:128px;image-rendering:pixelated;border:1px solid var(--ink);box-shadow:5px 5px 0 var(--accent)}
-  @media(min-width:600px){ .pixel img{width:172px;height:172px} }
-  .hero h1{
-    margin:0;font-weight:600;letter-spacing:-.035em;
-    font-size:clamp(38px,10.5vw,68px);line-height:.98;
+  /* soft light */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-20% -20% auto -20%;
+    height:120vw;
+    background:
+      radial-gradient(46% 40% at 50% 6%, rgba(255,158,122,.20), transparent 70%),
+      radial-gradient(38% 34% at 16% 22%, rgba(139,109,176,.24), transparent 72%),
+      radial-gradient(34% 30% at 88% 16%, rgba(255,158,122,.10), transparent 70%);
+    filter:blur(6px);
+    pointer-events:none;
+    z-index:0;
   }
-  .hero h1 em{font-style:normal;color:var(--accent)}
-  .hero p{margin:18px 0 0;max-width:34ch;color:var(--mute);font-size:15px;line-height:1.55}
+  .wrap{position:relative;z-index:1;width:100%;max-width:1180px;margin:0 auto}
 
-  ul.list{list-style:none;margin:0;padding:0}
-  li{ border-bottom:1px solid var(--hair) }
-  li a{
-    display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;
-    padding:20px 2px;text-decoration:none;color:inherit;
-    transition:padding .18s ease, background .18s ease;
+  /* ---------- hero ---------- */
+  .hero{
+    padding:64px 22px 30px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;
   }
-  @media (hover:hover){ li a:hover{ padding-left:8px; } li a:hover .name{color:var(--accent)} li a:hover .arrow{transform:translate(2px,-2px)} }
-  li a:active{background:rgba(20,18,16,.03)}
-  .num{color:var(--mute);font-variant-numeric:tabular-nums;padding-top:3px}
-  .body .name{display:block;font-weight:560;letter-spacing:-.01em;font-size:17.5px;transition:color .18s ease}
-  .body .desc{display:block;color:var(--mute);font-size:14px;margin-top:3px;line-height:1.45}
-  .arrow{color:var(--mute);font-size:15px;transition:transform .18s ease;padding-top:2px}
+  .portrait-ring{
+    position:relative;
+    width:126px;height:126px;
+    display:grid;place-items:center;
+    margin-bottom:26px;
+  }
+  .portrait-ring::after{
+    content:"";position:absolute;inset:-14px;border-radius:50%;
+    background:conic-gradient(from 200deg, rgba(255,158,122,.55), rgba(139,109,176,.45), rgba(255,158,122,.55));
+    filter:blur(16px);opacity:.55;z-index:-1;
+  }
+  .portrait{
+    width:118px;height:118px;object-fit:cover;image-rendering:pixelated;
+    border-radius:34%;
+    border:1px solid rgba(243,237,230,.16);
+    background:#0b090d;
+    box-shadow:0 18px 46px rgba(0,0,0,.55);
+  }
+  .kicker{
+    font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--apricot);margin:0 0 14px;font-weight:500;
+  }
+  h1{
+    font-family:Fraunces,Georgia,serif;
+    font-weight:300;
+    font-size:clamp(40px,11vw,74px);
+    line-height:.98;
+    letter-spacing:-.02em;
+    margin:0 0 16px;
+  }
+  h1 em{font-style:italic;color:var(--apricot)}
+  .lede{
+    max-width:30ch;margin:0 auto 22px;
+    font-size:15px;line-height:1.65;color:var(--dim);font-weight:300;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{
+    font-size:11.5px;letter-spacing:.04em;color:#CFC6D6;
+    padding:7px 13px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(255,255,255,.025);
+    backdrop-filter:blur(6px);
+  }
+  .chip.hi::before{
+    content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+    background:var(--apricot);margin-right:7px;vertical-align:1px;
+  }
 
-  footer{padding:36px 0 0;display:flex;justify-content:space-between;gap:18px;color:var(--mute)}
-  footer .mono{line-height:1.9}
-  a.plain{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
+  /* ---------- shelf ---------- */
+  .shelf-head{
+    display:flex;align-items:baseline;justify-content:center;gap:12px;
+    padding:46px 22px 18px;text-align:center;
+  }
+  .shelf-head h2{
+    font-family:Fraunces,Georgia,serif;font-weight:300;font-style:italic;
+    font-size:20px;margin:0;color:#E9E1DA;
+  }
+  .shelf-head span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7E7589}
+
+  .rail{
+    display:flex;
+    gap:18px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    padding:6px calc((100% - var(--cw))/2) 10px;
+    scrollbar-width:none;
+  }
+  .rail::-webkit-scrollbar{display:none}
+
+  .card{
+    flex:0 0 var(--cw);
+    scroll-snap-align:center;
+    text-decoration:none;color:inherit;
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:10px 0 0;
+    transition:transform .35s ease;
+  }
+  .card:active{transform:scale(.985)}
+
+  .phone{
+    width:100%;
+    padding:8px;
+    border-radius:36px;
+    background:linear-gradient(160deg,#2a2233,#141018 55%,#241c2c);
+    border:1px solid rgba(243,237,230,.10);
+    box-shadow:
+      0 30px 60px -28px rgba(0,0,0,.9),
+      0 0 0 1px rgba(0,0,0,.5),
+      inset 0 1px 0 rgba(255,255,255,.06);
+    position:relative;
+  }
+  .phone::after{
+    content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);
+    width:52px;height:5px;border-radius:99px;background:rgba(0,0,0,.55);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+  .screen{
+    position:relative;
+    height:var(--sh);
+    border-radius:29px;
+    overflow:hidden;
+    background:#0a0810;
+    isolation:isolate;
+  }
+  .screen img{
+    display:block;width:100%;height:auto;
+    animation:drift var(--dur,18s) cubic-bezier(.4,0,.6,1) infinite alternate;
+    will-change:transform;
+  }
+  @keyframes drift{
+    from{transform:translateY(0)}
+    to{transform:translateY(calc(-100% + var(--sh)))}
+  }
+  .screen::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:52px;
+    background:linear-gradient(to top,rgba(10,8,16,.75),transparent);
+    pointer-events:none;
+  }
+  .screen::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:34px;
+    background:linear-gradient(to bottom,rgba(10,8,16,.6),transparent);
+    pointer-events:none;z-index:2;
+  }
+
+  .card h3{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    font-size:15px;font-weight:600;letter-spacing:-.01em;
+    margin:18px 0 6px;
+  }
+  .card p{
+    font-size:12.5px;line-height:1.55;color:var(--dim);font-weight:300;
+    margin:0;max-width:24ch;
+  }
+  .card .open{
+    margin-top:12px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--apricot);display:inline-flex;align-items:center;gap:6px;
+  }
+  .card .open svg{width:10px;height:10px}
+
+  /* dots */
+  .dots{display:flex;gap:6px;justify-content:center;padding:16px 0 4px}
+  .dot{width:5px;height:5px;border-radius:50%;background:#3A3244;transition:all .3s}
+  .dot.on{background:var(--apricot);width:16px;border-radius:99px}
+
+  /* ---------- footer ---------- */
+  footer{
+    width:100%;max-width:1180px;
+    margin:34px auto 0;padding:26px 22px 40px;
+    border-top:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
+  }
+  footer .mark{
+    font-family:Fraunces,Georgia,serif;font-size:15px;letter-spacing:.02em;
+  }
+  footer .mark em{font-style:italic;color:var(--apricot)}
+  footer small{font-size:11px;color:#6E657A;letter-spacing:.14em;text-transform:uppercase}
+
+  @media (min-width:820px){
+    .hero{padding-top:88px}
+    :root{--cw:268px;--sh:420px}
+    .rail{gap:24px}
+    .card:hover .phone{box-shadow:0 34px 70px -26px rgba(0,0,0,.95),0 0 0 1px rgba(255,158,122,.16),inset 0 1px 0 rgba(255,255,255,.07)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .screen img{animation:none}
+    * {scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header>
-    <div class="mark">Lina Labs</div>
-    <div class="mono">Est. 2026 · MY / KH</div>
+  <header class="hero">
+    <div class="portrait-ring"><img class="portrait" src="pixel420.png" alt="Lina Labs mark"></div>
+    <p class="kicker">Product designer &amp; builder</p>
+    <h1>Lina <em>Labs</em></h1>
+    <p class="lede">Small things that work. Planners, games, dashboards, quiet screens. Each one a single file, built to run on the phone in your hand.</p>
+    <div class="chips">
+      <span class="chip hi">8 live builds</span>
+      <span class="chip">one file each</span>
+      <span class="chip">swipe the shelf</span>
+    </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-copy">
-      <h1>Small things,<br>finished and <em>live</em>.</h1>
-      <p>One person, a phone, and a habit of shipping. Every link below opens something you can actually use.</p>
-    </div>
-    <figure class="pixel">
-      <img src="pixel420.png" width="172" height="172" alt="Pixel art of a girl in a flower-crowned hijab holding a lotus by a pond.">
-    </figure>
-  </section>
+  <div class="shelf-head"><span>the shelf</span><h2>a look inside each</h2></div>
 
-  <ul class="list">
-    <li><a href="https://shalina949-cpu.github.io/Study-Mochi/">
-      <span class="num mono">01</span>
-      <span class="body"><span class="name">Mochi</span><span class="desc">An exam countdown and one-page-a-day diary. Built to keep the pages you'd otherwise lose.</span></span>
-      <span class="arrow">↗</span>
-    </a></li>
+  <div class="rail" id="rail">
 
-    <li><a href="https://shalina949-cpu.github.io/-Mofukoro-/">
-      <span class="num mono">02</span>
-      <span class="body"><span class="name">Mofukoro</span><span class="desc">A small momentum game. Roll into things. Use the springs.</span></span>
-      <span class="arrow">↗</span>
-    </a></li>
+    <a class="card" href="https://shalina949-cpu.github.io/Study-Mochi/" target="_blank" rel="noopener">
+      <div class="phone"><div class="screen"><img src="Study_Mochi_.jpg" alt="Mochi preview" loading="lazy" style="--dur:20s"></div></div>
+      <h3>Mochi</h3>
+      <p>Exam and uni countdown, with diary pages that keep.</p>
+      <span class="open">open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
 
-    <li><a href="https://shalina949-cpu.github.io/Aeroholo/">
-      <span class="num mono">03</span>
-      <span class="body"><span class="name">Aeroholo</span><span class="desc">An aeroplane, explained plainly. Drag to turn, tap a number, see what it means.</span></span>
-      <span class="arrow">↗</span>
-    </a></li>
+    <a class="card" href="https://shalina949-cpu.github.io/-Mofukoro-/" target="_blank" rel="noopener">
+      <div class="phone"><div class="screen"><img src="_Mofukoro__.jpg" alt="Mofukoro preview" loading="lazy" style="--dur:16s"></div></div>
+      <h3>Mofukoro</h3>
+      <p>A small rolling creature, soft pixel art.</p>
+      <span class="open">open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
 
-    <li><a href="https://shalina949-cpu.github.io/Cap-Bloom/">
-      <span class="num mono">04</span>
-      <span class="body"><span class="name">Cap &amp; Bloom</span><span class="desc">Pixel graduation cards, made in a minute, sent to someone who finished something.</span></span>
-      <span class="arrow">↗</span>
-    </a></li>
+    <a class="card" href="https://shalina949-cpu.github.io/Aeroholo/" target="_blank" rel="noopener">
+      <div class="phone"><div class="screen"><img src="Aeroholo_.jpg" alt="Aeroholo preview" loading="lazy" style="--dur:22s"></div></div>
+      <h3>Aeroholo</h3>
+      <p>How a plane stays up, explained plainly.</p>
+      <span class="open">open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
 
-    <li><a href="https://shalina949-cpu.github.io/Ocean-View-/">
-      <span class="num mono">05</span>
-      <span class="body"><span class="name">Ocean View</span><span class="desc">A pixel ocean you can leave running. Weather, seasons, things swimming past.</span></span>
-      <span class="arrow">↗</span>
-    </a></li>
+    <a class="card" href="https://shalina949-cpu.github.io/Cap-Bloom/" target="_blank" rel="noopener">
+      <div class="phone"><div class="screen"><img src="Cap_Bloom_.jpg" alt="Cap and Bloom preview" loading="lazy" style="--dur:18s"></div></div>
+      <h3>Cap &amp; Bloom</h3>
+      <p>Pixel graduation cards you can send.</p>
+      <span class="open">open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
 
-    <li><a href="https://shalina949-cpu.github.io/MediNest/">
-      <span class="num mono">06</span>
-      <span class="body"><span class="name">MediNest</span><span class="desc">A quiet medicine tracker for a household, so nobody has to hold it in their head.</span></span>
-      <span class="arrow">↗</span>
-    </a></li>
+    <a class="card" href="https://shalina949-cpu.github.io/MediNest/" target="_blank" rel="noopener">
+      <div class="phone"><div class="screen"><img src="MediNest_.jpg" alt="MediNest preview" loading="lazy" style="--dur:20s"></div></div>
+      <h3>MediNest</h3>
+      <p>The household's medicine, tracked so nothing expires.</p>
+      <span class="open">open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
 
-    <li><a href="https://shalina949-cpu.github.io/Veloura/">
-      <span class="num mono">07</span>
-      <span class="body"><span class="name">Veloura</span><span class="desc">A private universe: orbit, memories, gallery, a sanctuary to sit in.</span></span>
-      <span class="arrow">↗</span>
-    </a></li>
+    <a class="card" href="https://shalina949-cpu.github.io/Ocean-View-/" target="_blank" rel="noopener">
+      <div class="phone"><div class="screen"><img src="Ocean_View__.jpg" alt="Ocean View preview" loading="lazy" style="--dur:24s"></div></div>
+      <h3>Ocean View</h3>
+      <p>A moving ocean, for the screen you leave on.</p>
+      <span class="open">open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
 
-    <li><a href="https://shalina949-cpu.github.io/lina-labs-suite/">
-      <span class="num mono">08</span>
-      <span class="body"><span class="name">Small Business Suite</span><span class="desc">Business, developer and marketing dashboards in single files. For people running things alone.</span></span>
-      <span class="arrow">↗</span>
-    </a></li>
-  </ul>
+    <a class="card" href="https://shalina949-cpu.github.io/Veloura/" target="_blank" rel="noopener">
+      <div class="phone"><div class="screen"><img src="Veloura_.jpg" alt="Veloura preview" loading="lazy" style="--dur:22s"></div></div>
+      <h3>Veloura</h3>
+      <p>A universe of one's own, mapped in pixels.</p>
+      <span class="open">open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
+
+    <a class="card" href="https://shalina949-cpu.github.io/lina-labs-suite/" target="_blank" rel="noopener">
+      <div class="phone"><div class="screen"><img src="lina_labs_suite_.jpg" alt="Small business suite preview" loading="lazy" style="--dur:20s"></div></div>
+      <h3>Small Business Suite</h3>
+      <p>Business, developer and marketing dashboards in one.</p>
+      <span class="open">open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </a>
+
+  </div>
+
+  <div class="dots" id="dots"></div>
 
   <footer>
-    <div class="mono">Built in single files.<br>No framework, no build step.</div>
-    <div class="mono">Open to work</div>
+    <div class="mark">Lina <em>Labs</em></div>
+    <small>built one file at a time</small>
   </footer>
-
 </div>
+
+<script>
+(function(){
+  var rail=document.getElementById('rail'),
+      dots=document.getElementById('dots'),
+      cards=[].slice.call(rail.querySelectorAll('.card'));
+
+  // dots
+  cards.forEach(function(_,i){
+    var d=document.createElement('span');
+    d.className='dot'+(i===0?' on':'');
+    d.addEventListener('click',function(){ cards[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); });
+    dots.appendChild(d);
+  });
+  var dotEls=[].slice.call(dots.children);
+
+  function centerOf(el){ return el.offsetLeft - (rail.clientWidth - el.offsetWidth)/2; }
+  function active(){
+    var best=0,bd=1e9;
+    cards.forEach(function(c,i){
+      var d=Math.abs(rail.scrollLeft-centerOf(c));
+      if(d<bd){bd=d;best=i;}
+    });
+    return best;
+  }
+  var raf=null;
+  rail.addEventListener('scroll',function(){
+    if(raf) return;
+    raf=requestAnimationFrame(function(){
+      raf=null;
+      var a=active();
+      dotEls.forEach(function(d,i){ d.className='dot'+(i===a?' on':''); });
+    });
+  });
+  // start centered on the first card
+  window.addEventListener('load',function(){
+    rail.scrollLeft=centerOf(cards[0]);
+  });
+})();
+</script>
 </body>
 </html>
