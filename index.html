@@ -201,6 +201,44 @@
   .dot{width:5px;height:5px;border-radius:50%;background:#3A3244;transition:all .3s}
   .dot.on{background:var(--apricot);width:16px;border-radius:99px}
 
+
+  /* ---------- walk-throughs ---------- */
+  .uses{
+    display:grid;gap:12px;
+    padding:6px 22px 10px;max-width:900px;margin:0 auto;width:100%;
+  }
+  .use-row{
+    border:1px solid var(--line);border-radius:20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0));
+    padding:18px 18px 16px;
+  }
+  .use-row h3{
+    font-family:Fraunces,Georgia,serif;font-weight:300;font-size:18px;
+    margin:0 0 10px;letter-spacing:-.01em;color:#F0E9E2;
+  }
+  .use-row h3 em{font-style:italic;color:var(--apricot);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-left:8px;font-family:"Plus Jakarta Sans",sans-serif}
+  .use-row ol{
+    margin:0;padding:0;list-style:none;counter-reset:s;
+    display:grid;gap:7px;
+  }
+  .use-row li{
+    counter-increment:s;
+    font-size:13px;line-height:1.5;color:var(--dim);font-weight:300;
+    display:grid;grid-template-columns:20px 1fr;gap:8px;
+  }
+  .use-row li::before{
+    content:counter(s);
+    font-size:10px;color:var(--apricot);
+    border:1px solid rgba(255,158,122,.35);border-radius:50%;
+    width:18px;height:18px;display:grid;place-items:center;
+    line-height:1;margin-top:1px;
+  }
+  @media (min-width:820px){
+    .uses{grid-template-columns:1fr 1fr;gap:14px}
+  }
+  .foot-nav{display:flex;gap:16px;margin-bottom:6px}
+  .foot-nav a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--apricot);text-decoration:none;border-bottom:1px solid rgba(255,158,122,.3);padding-bottom:2px}
+
   /* ---------- footer ---------- */
   footer{
     width:100%;max-width:1180px;
@@ -305,7 +343,20 @@
 
   <div class="dots" id="dots"></div>
 
+  <div class="shelf-head"><span>walk-throughs</span><h2>how each one gets used</h2></div>
+  <div class="uses">
+    <article class="use-row"><h3>Mochi<em>planner</em></h3><ol><li>Add each exam with its date.</li><li>The countdown sits at the top of the app every day.</li><li>Write one diary page a day. Older pages stay kept.</li></ol></article>
+    <article class="use-row"><h3>Mofukoro<em>game</em></h3><ol><li>Open it and press Roll.</li><li>Left and right to steer, Jump to clear the way.</li><li>Skill when you need it. Settings is behind the gear.</li></ol></article>
+    <article class="use-row"><h3>Aeroholo<em>explainer</em></h3><ol><li>Drag to turn the plane.</li><li>Pinch or scroll to zoom in on a part.</li><li>Tap a number to read what that part does.</li></ol></article>
+    <article class="use-row"><h3>Cap &amp; Bloom<em>cards</em></h3><ol><li>Pick a design and a graduate character.</li><li>Write the name, university and message.</li><li>Download the card, or make a link and QR to send.</li></ol></article>
+    <article class="use-row"><h3>MediNest<em>medicine drawer</em></h3><ol><li>Add each medicine with its expiry date.</li><li>Read the days left at a glance.</li><li>Use up what is close to expiring before it does.</li></ol></article>
+    <article class="use-row"><h3>Ocean View<em>screen</em></h3><ol><li>Open it full screen.</li><li>Choose Rain or the calm water.</li><li>Get the full wallpaper for the screen you leave on.</li></ol></article>
+    <article class="use-row"><h3>Veloura<em>personal world</em></h3><ol><li>Open your universe and let it drift.</li><li>Move through it at your own pace.</li><li>Focus mode hides everything but the world.</li></ol></article>
+    <article class="use-row"><h3>Small Business Suite<em>dashboards</em></h3><ol><li>Log each sale the day it happens.</li><li>Log expenses too, even small ones.</li><li>Read the month at the end from the numbers, not memory.</li></ol></article>
+  </div>
+
   <footer>
+    <div class="foot-nav"><a href="about.html">about</a><a href="https://github.com/shalina949-cpu" target="_blank" rel="noopener">github</a></div>
     <div class="mark">Lina <em>Labs</em></div>
     <small>built one file at a time</small>
   </footer>
