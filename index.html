@@ -60,21 +60,23 @@ section{padding:0 var(--pad)}
 
 /* work rows */
 .rows{border-top:1px solid rgba(17,16,19,.14)}
-.row{display:grid;grid-template-columns:104px 1fr auto;gap:clamp(14px,3vw,28px);align-items:center;
-  padding:18px 0;border-bottom:1px solid rgba(17,16,19,.14);transition:background .2s}
-.row:hover{background:var(--pink-soft)}
-.shot{width:104px;aspect-ratio:9/18;object-fit:cover;object-position:top;border:1px solid var(--ink);border-radius:12px;background:var(--pink-soft)}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,3vw,32px);align-items:baseline;
+  padding:26px 0;border-bottom:1px solid rgba(17,16,19,.14);transition:.2s}
+.row:hover{background:var(--pink-soft);padding-left:10px;padding-right:10px}
+.idx{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--pink)}
+.year{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#8a8493;white-space:nowrap}
+.row:hover .year{color:var(--pink)}
 .row .txt{min-width:0}
 .tag{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink)}
-.name{font-family:var(--serif);font-size:clamp(24px,4.2vw,34px);line-height:1.05;font-weight:400;margin:2px 0 4px;transition:.2s}
+.name{font-family:var(--serif);font-size:clamp(26px,4.6vw,40px);line-height:1.02;font-weight:400;margin:0 0 6px;transition:.2s}
 .row:hover .name{color:var(--pink)}
 .desc{margin:0;font-size:14px;color:#4b4652;max-width:46ch}
 .open{font-family:var(--mono);font-size:12px;letter-spacing:.06em;white-space:nowrap;border-bottom:1px solid var(--ink);padding-bottom:2px}
 .row:hover .open{border-color:var(--pink);color:var(--pink)}
 @media(max-width:560px){
-  .row{grid-template-columns:76px 1fr;gap:14px;align-items:start}
-  .shot{width:76px;border-radius:9px}
-  .open{grid-column:1/-1;justify-self:start;margin-top:2px}
+  .row{grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+  .year{grid-column:2;justify-self:start;margin-top:4px}
+  .open{display:none}
 }
 
 /* walkthroughs */
@@ -90,9 +92,10 @@ details ol li{margin:4px 0}
 details ol li::marker{color:var(--pink);font-family:var(--mono);font-size:12px}
 
 /* about strip */
-.strip{margin:56px var(--pad) 0;padding:clamp(24px,5vw,44px);background:var(--pink-soft);border-radius:20px}
+.strip{margin:56px 0 0;padding:clamp(30px,6vw,56px) var(--pad);background:var(--ink);color:#fff}
+.strip-in{max-width:860px;margin:0 auto}
 .strip p{font-family:var(--serif);font-size:clamp(22px,4vw,32px);line-height:1.25;margin:0 0 16px;max-width:24ch}
-.strip a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.strip a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px;color:#fff}
 .strip a:hover{color:var(--pink);border-color:var(--pink)}
 
 footer{margin-top:56px;border-top:1px solid var(--line);padding:24px var(--pad) 36px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b6572}
@@ -107,6 +110,7 @@ footer a:hover{color:var(--pink);border-color:var(--pink)}
   <ul>
     <li><a href="#work">Work</a></li>
     <li><a href="#how">How</a></li>
+    <li><a href="about.html#contacts">Contacts</a></li>
     <li><a href="about.html">About</a></li>
   </ul>
 </nav>
@@ -130,44 +134,44 @@ footer a:hover{color:var(--pink);border-color:var(--pink)}
   <div class="sec-head"><h2>Selected work</h2><span>tap any row to open</span></div>
   <div class="rows">
     <a class="row" href="https://shalina949-cpu.github.io/Study-Mochi/">
-      <img class="shot" src="Study_Mochi_.jpg" alt="" loading="lazy">
+      <span class="idx">01</span>
       <div class="txt"><div class="tag">Planner</div><div class="name">Mochi</div><p class="desc">Exam and uni countdown, with diary pages that keep.</p></div>
-      <span class="open">open</span>
+      <span class="year">2026</span>
     </a>
     <a class="row" href="https://shalina949-cpu.github.io/-Mofukoro-/">
-      <img class="shot" src="mofukoro.jpg" alt="" loading="lazy">
+      <span class="idx">02</span>
       <div class="txt"><div class="tag">Game</div><div class="name">Mofukoro</div><p class="desc">A small rolling creature, soft pixel art.</p></div>
-      <span class="open">open</span>
+      <span class="year">2026</span>
     </a>
     <a class="row" href="https://shalina949-cpu.github.io/Aeroholo/">
-      <img class="shot" src="Aeroholo_.jpg" alt="" loading="lazy">
+      <span class="idx">03</span>
       <div class="txt"><div class="tag">Explainer</div><div class="name">Aeroholo</div><p class="desc">How a plane stays up, explained plainly.</p></div>
-      <span class="open">open</span>
+      <span class="year">2026</span>
     </a>
     <a class="row" href="https://shalina949-cpu.github.io/Cap-Bloom/">
-      <img class="shot" src="Cap_Bloom_.jpg" alt="" loading="lazy">
+      <span class="idx">04</span>
       <div class="txt"><div class="tag">Cards</div><div class="name">Cap &amp; Bloom</div><p class="desc">Pixel graduation cards you can send.</p></div>
-      <span class="open">open</span>
+      <span class="year">2026</span>
     </a>
     <a class="row" href="https://shalina949-cpu.github.io/MediNest/">
-      <img class="shot" src="MediNest_.jpg" alt="" loading="lazy">
+      <span class="idx">05</span>
       <div class="txt"><div class="tag">Medicine drawer</div><div class="name">MediNest</div><p class="desc">The household's medicine, tracked so nothing expires.</p></div>
-      <span class="open">open</span>
+      <span class="year">2026</span>
     </a>
     <a class="row" href="https://shalina949-cpu.github.io/Ocean-View-/">
-      <img class="shot" src="Ocean_View__.jpg" alt="" loading="lazy">
+      <span class="idx">06</span>
       <div class="txt"><div class="tag">Screen</div><div class="name">Ocean View</div><p class="desc">A moving ocean, for the screen you leave on.</p></div>
-      <span class="open">open</span>
+      <span class="year">2026</span>
     </a>
     <a class="row" href="https://shalina949-cpu.github.io/Veloura/">
-      <img class="shot" src="Veloura_.jpg" alt="" loading="lazy">
+      <span class="idx">07</span>
       <div class="txt"><div class="tag">Personal world</div><div class="name">Veloura</div><p class="desc">A universe of one's own, mapped in pixels.</p></div>
-      <span class="open">open</span>
+      <span class="year">2026</span>
     </a>
     <a class="row" href="https://shalina949-cpu.github.io/lina-labs-suite/">
-      <img class="shot" src="lina_labs_suite_.jpg" alt="" loading="lazy">
+      <span class="idx">08</span>
       <div class="txt"><div class="tag">Dashboards</div><div class="name">Small Business Suite</div><p class="desc">Business, developer and marketing dashboards in one.</p></div>
-      <span class="open">open</span>
+      <span class="year">2026</span>
     </a>
   </div>
 </section>
@@ -193,8 +197,10 @@ footer a:hover{color:var(--pink);border-color:var(--pink)}
 </section>
 
 <div class="strip">
+  <div class="strip-in">
   <p>One person. Eight small apps. One file each.</p>
   <a href="about.html">More about how they are made</a>
+  </div>
 </div>
 
 <footer>
