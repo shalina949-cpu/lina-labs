@@ -16,14 +16,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(17,16,19,.1)}
-.word{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.word{font-family:var(--serif);font-size:18px;font-weight:400;letter-spacing:-.01em;text-transform:none}
 .word b{font-weight:500}
-.nav ul{display:flex;gap:clamp(14px,3vw,28px);list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.nav ul{display:flex;gap:clamp(14px,3vw,28px);list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:13px}
 .nav a{position:relative;padding:6px 0}
 .nav a::before{content:"[ "}.nav a::after{content:" ]"}
 .nav a:hover{color:var(--pink)}
 main{padding:120px var(--pad) 0;max-width:860px}
-.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);margin:0 0 18px}
+.kicker{font-family:var(--serif);font-style:italic;font-size:17px;letter-spacing:0;text-transform:none;color:var(--pink);margin:0 0 14px}
 h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,8.5vw,84px);line-height:.98;letter-spacing:-.02em;margin:0 0 34px}
 h1 em{font-style:italic;color:var(--pink)}
 .lead{font-size:clamp(18px,2.8vw,22px);line-height:1.45;max-width:30ch;margin:0 0 34px}
